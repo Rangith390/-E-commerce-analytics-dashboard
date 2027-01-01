@@ -1,0 +1,296 @@
+E-Commerce Delivery & Customer Experience Analytics
+Phase 4: Exploratory Data Analysis (EDA) Summary
+
+--- Primary Delivery Cohort Filtering (Grain: 1 row per order_id) ---
+Total orders in dataset                                  : 99,441
+Excluded - undelivered orders (status != 'delivered')    : 2,963
+Excluded - delivered orders with missing delivery/est dt : 8
+Excluded - delivered orders with invalid date sequences  : 1,373
+Final valid delivered orders cohort                      : 95,097
+
+========================================================================================
+SECTION 1: DELIVERY PERFORMANCE
+========================================================================================
+Grain: 1 row per valid delivered order (order_id).
+On-time definition: order_delivered_customer_date <= order_estimated_delivery_date.
+
+--- 1.1 Core Delivery KPIs ---
+Valid delivered orders analyzed     : 95,097
+Average delivery time (days)        : 12.62 (median: 10.27, std: 9.57, p90: 23.16)
+Average estimated time (days)       : 23.75 (median: 23.24)
+Mean (actual - estimated) (days)    : -11.13 (median: -11.59; negative = early)
+On-time deliveries                  : 87,304 (91.81%)
+Late deliveries                     : 7,793 (8.19%)
+Reference (calendar-day late rate)  : 6,510 (6.85%)
+Avg days early (among on-time)      : 12.97 days
+Avg days late (among late orders)   : 9.56 days
+
+--- 1.2 Monthly Delivery Performance ---
+purchase_month  delivered_orders  avg_delivery_days  median_delivery_days  avg_estimated_days  avg_delay_days  late_orders  late_pct  on_time_pct
+       2016-09                 1              54.81                 54.81               18.49           36.32            1    100.00         0.00
+       2016-10               261              19.68                 17.96               55.72          -36.04            3      1.15        98.85
+       2016-12                 1               4.69                  4.69               26.03          -21.34            0      0.00       100.00
+       2017-01               749              12.64                 10.72               39.46          -26.82           23      3.07        96.93
+       2017-02              1650              13.18                 10.98               31.86          -18.67           53      3.21        96.79
+       2017-03              2545              12.95                 10.13               24.73          -11.78          142      5.58        94.42
+       2017-04              2279              14.95                 12.75               27.37          -12.42          179      7.85        92.15
+       2017-05              3530              11.33                  9.79               24.29          -12.96          128      3.63        96.37
+       2017-06              3130              11.99                 10.80               24.00          -12.02          120      3.83        96.17
+       2017-07              3841              11.62                 10.17               23.33          -11.71          133      3.46        96.54
+       2017-08              4190              11.15                  9.80               23.48          -12.33          139      3.32        96.68
+       2017-09              4137              11.85                 10.32               22.44          -10.59          215      5.20        94.80
+       2017-10              4478              11.86                 10.26               23.02          -11.16          237      5.29        94.71
+       2017-11              7287              15.16                 12.70               22.56           -7.40         1043     14.31        85.69
+       2017-12              5508              15.39                 13.14               27.68          -12.30          460      8.35        91.65
+       2018-01              7045              14.08                 11.83               26.30          -12.22          463      6.57        93.43
+       2018-02              6543              16.95                 14.27               24.53           -7.57         1048     16.02        83.98
+       2018-03              7001              16.30                 13.37               22.03           -5.73         1496     21.37        78.63
+       2018-04              6409              11.63                  9.36               23.63          -12.00          354      5.52        94.48
+       2018-05              6681              11.44                  9.16               22.88          -11.45          551      8.25        91.75
+       2018-06              5973               9.26                  7.97               27.77          -18.51           82      1.37        98.63
+       2018-07              5593               9.17                  7.75               19.53          -10.36          266      4.76        95.24
+       2018-08              6265               7.74                  7.02               15.16           -7.42          657     10.49        89.51
+
+--- 1.3 States Ranked by Late Delivery Percentage (Highest Delays First) ---
+customer_state  delivered_orders  avg_delivery_days  median_delivery_days  avg_delay_days  late_orders  late_pct  on_time_pct
+            AL               393              24.38                 22.33           -8.24           93     23.66        76.34
+            MA               705              21.66                 19.24           -8.86          141     20.00        80.00
+            PI               469              19.59                 16.38          -10.50           76     16.20        83.80
+            CE              1260              21.39                 18.23          -10.02          196     15.56        84.44
+            SE               333              21.59                 18.05           -9.28           51     15.32        84.68
+            BA              3210              19.38                 16.95          -10.05          452     14.08        85.92
+            RJ             12212              15.38                 12.09          -10.96         1660     13.59        86.41
+            TO               270              17.78                 15.92          -11.40           35     12.96        87.04
+            RR                40              29.85                 25.13          -16.50            5     12.50        87.50
+            ES              1968              15.85                 13.71           -9.76          242     12.30        87.70
+            PA               936              23.81                 21.09          -13.38          115     12.29        87.71
+            MS               696              15.66                 13.97          -10.34           81     11.64        88.36
+            PB               509              20.51                 18.20          -12.61           56     11.00        89.00
+            PE              1573              18.52                 15.74          -12.55          172     10.93        89.07
+            RN               467              19.31                 16.07          -12.95           50     10.71        89.29
+            SC              3492              15.04                 13.08          -10.73          346      9.91        90.09
+            GO              1921              15.68                 14.00          -11.46          158      8.22        91.78
+            RS              5262              15.38                 13.23          -13.14          382      7.26        92.74
+            DF              2041              13.05                 11.58          -11.28          147      7.20        92.80
+            MT               871              18.16                 16.14          -13.59           60      6.89        93.11
+            SP             39908               8.80                  7.23          -10.34         2377      5.96        94.04
+            MG             11189              12.07                 10.37          -12.50          634      5.67        94.33
+            PR              4842              12.06                 10.55          -12.57          245      5.06        94.94
+            AP                67              27.19                 24.35          -19.06            3      4.48        95.52
+            AM               144              26.43                 25.86          -18.87            6      4.17        95.83
+            AC                77              21.17                 18.38          -19.77            3      3.90        96.10
+            RO               242              19.42                 17.64          -19.38            7      2.89        97.11
+
+========================================================================================
+SECTION 2: CUSTOMER SATISFACTION
+========================================================================================
+Grain (Sections 2.1-2.3): 1 row per review (review_id, order_id) across all reviews, keeping multiple reviews per order visible.
+
+--- 2.1 Overall Review Metrics & Score Distribution ---
+Total reviews (all orders)   : 99,224
+Unique orders with reviews   : 98,673
+Average review score         : 4.086 (median: 5.0)
+Positive (4-5 stars)         : 76,470 (77.07%)
+Neutral  (3 stars)           : 8,179 (8.24%)
+Negative (1-2 stars)         : 14,575 (14.69%)
+
+Rating counts (1 to 5):
+ review_score  review_count   pct
+            1         11424 11.51
+            2          3151  3.18
+            3          8179  8.24
+            4         19142 19.29
+            5         57328 57.78
+
+--- 2.2 On-Time vs Late Delivery Review Comparison ---
+Grain: 1 row per review joined to valid delivered orders (order_id). Note: reviews for undelivered or invalid-date-sequence orders are excluded from timeliness comparison.
+Reviews linked to valid delivered orders : 94,985
+Reviews excluded (non-delivered/invalid) : 4,239
+delivery_status  review_count  avg_review_score  median_review_score  std_review_score  positive_pct  neutral_pct  negative_pct
+           Late          7667             2.564                  2.0             1.658         34.55        11.35         54.10
+        On-Time         87318             4.293                  5.0             1.148         82.75         8.03          9.23
+
+--- 2.3 Delivery Delay vs Review Score Relationship ---
+Correlation (delay_vs_estimated_days vs review_score): Pearson=-0.2688, Spearman=-0.1776
+Correlation (delivery_time_days vs review_score)     : Pearson=-0.3350, Spearman=-0.2356
+
+Review scores by delivery timeliness bucket:
+        delay_bucket  review_count  avg_review_score  negative_pct  positive_pct
+   Early (>7d early)         70143             4.316          8.97         83.45
+  Early (1-7d early)         15731             4.204         10.19         79.99
+On-Time (<=1d early)          1444             4.150         11.29         78.53
+         Late (0-3d)          2633             3.764         19.18         66.31
+         Late (3-7d)          1771             2.317         61.32         27.89
+        Late (7-14d)          1754             1.749         77.99         12.77
+         Late (>14d)          1509             1.709         78.79         12.26
+
+========================================================================================
+SECTION 3: SALES AND PRODUCT ANALYSIS
+========================================================================================
+
+--- 3.1 Order-Level Revenue & AOV (Grain: 1 row per order_id) ---
+Total orders (all statuses)                : 99,441
+Orders with payment records                : 99,440
+Orders missing payment records (NULL)      : 1
+Total payment revenue (all orders)         : R$ 16,008,872.12
+Total payment revenue (delivered orders)   : R$ 15,422,461.77
+Average Order Value (AOV, all paid orders) : R$ 160.99 (median: R$ 105.29, std: R$ 221.95)
+Average Order Value (delivered orders)     : R$ 159.86
+
+--- 3.2 Monthly Revenue Trend (Grain: order-level payments by purchase month) ---
+purchase_month  total_orders  paid_orders  total_revenue  avg_order_value
+       2016-09             4            3         252.24            84.08
+       2016-10           324          324       59090.48           182.38
+       2016-12             1            1          19.62            19.62
+       2017-01           800          800      138488.04           173.11
+       2017-02          1780         1780      291908.01           163.99
+       2017-03          2682         2682      449863.60           167.73
+       2017-04          2404         2404      417788.03           173.79
+       2017-05          3700         3700      592918.82           160.25
+       2017-06          3245         3245      511276.38           157.56
+       2017-07          4026         4026      592382.92           147.14
+       2017-08          4331         4331      674396.32           155.71
+       2017-09          4285         4285      727762.45           169.84
+       2017-10          4631         4631      779677.88           168.36
+       2017-11          7544         7544     1194882.80           158.39
+       2017-12          5673         5673      878401.48           154.84
+       2018-01          7269         7269     1115004.18           153.39
+       2018-02          6728         6728      992463.34           147.51
+       2018-03          7211         7211     1159652.12           160.82
+       2018-04          6939         6939     1160785.48           167.28
+       2018-05          6873         6873     1153982.15           167.90
+       2018-06          6167         6167     1023880.50           166.03
+       2018-07          6292         6292     1066540.75           169.51
+       2018-08          6512         6512     1022425.32           157.01
+       2018-09            16           16        4439.54           277.47
+       2018-10             4            4         589.67           147.42
+
+--- 3.3 Top 10 Product Categories by Revenue (Grain: 1 row per order item) ---
+     category_english  order_item_count  distinct_orders  item_sales_revenue  freight_revenue  gross_item_revenue  avg_item_price
+        health_beauty              9670             8836          1258681.34        182566.73          1441248.07          130.16
+        watches_gifts              5991             5624          1205005.68        100535.93          1305541.61          201.14
+       bed_bath_table             11115             9417          1036988.68        204693.04          1241681.72           93.30
+       sports_leisure              8641             7720           988048.97        168607.51          1156656.48          114.34
+computers_accessories              7827             6689           911954.32        147318.08          1059272.40          116.51
+      furniture_decor              8334             6449           729762.49        172749.30           902511.79           87.56
+           cool_stuff              3796             3632           635290.85         84039.10           719329.95          167.36
+           housewares              6964             5884           632248.66        146149.11           778397.77           90.79
+                 auto              4235             3897           592720.11         92664.21           685384.32          139.96
+         garden_tools              4347             3518           485256.46         98962.75           584219.21          111.63
+
+--- 3.4 Top 10 Product Categories by Order-Item Count (Grain: 1 row per order item) ---
+     category_english  order_item_count  distinct_orders  item_sales_revenue  freight_revenue  gross_item_revenue  avg_item_price
+       bed_bath_table             11115             9417          1036988.68        204693.04          1241681.72           93.30
+        health_beauty              9670             8836          1258681.34        182566.73          1441248.07          130.16
+       sports_leisure              8641             7720           988048.97        168607.51          1156656.48          114.34
+      furniture_decor              8334             6449           729762.49        172749.30           902511.79           87.56
+computers_accessories              7827             6689           911954.32        147318.08          1059272.40          116.51
+           housewares              6964             5884           632248.66        146149.11           778397.77           90.79
+        watches_gifts              5991             5624          1205005.68        100535.93          1305541.61          201.14
+            telephony              4545             4199           323667.53         71215.79           394883.32           71.21
+         garden_tools              4347             3518           485256.46         98962.75           584219.21          111.63
+                 auto              4235             3897           592720.11         92664.21           685384.32          139.96
+
+--- 3.5 Payment Methods Analysis (Grain: 1 row per payment transaction) ---
+payment_type  transaction_count  distinct_orders  total_payment_value  avg_payment_value  avg_installments  tx_pct  revenue_pct
+ credit_card              76795            76505          12542084.19             163.32              3.51   73.92        78.34
+      boleto              19784            19784           2869361.27             145.03              1.00   19.04        17.92
+     voucher               5775             3866            379436.87              65.70              1.00    5.56         2.37
+  debit_card               1529             1528            217989.79             142.57              1.00    1.47         1.36
+ not_defined                  3                3                 0.00               0.00              1.00    0.00         0.00
+
+========================================================================================
+SECTION 4: SELLER PERFORMANCE
+========================================================================================
+
+--- 4.1 Seller Summary & Order Volume Distribution (Grain: 1 row per seller_id) ---
+Total sellers                                : 3,095
+Order volume per seller (min/median/mean/max): 1 / 6.0 / 32.31 / 1,854
+Sellers with >=1 valid delivered order       : 2,959
+Sellers with >=1 customer review             : 3,090
+
+--- 4.2 Top 10 Sellers by Item Sales Revenue ---
+                       seller_id seller_state  item_sales_revenue  item_count  order_volume  delivered_orders  late_delivery_pct  review_count  avg_review_score
+4869f7a5dfa277a7dca6462dcf3b52b2           SP           229472.63        1156          1132            1112.0              11.69        1124.0             4.133
+53243585a1d6dc2643021fd1853d8905           BA           222776.05         410           358             348.0               4.31         356.0             4.132
+4a3ca9315b744ce9f8e9374361493884           SP           200472.92        1987          1806            1756.0              11.10        1801.0             3.828
+fa1c13f2614d7b5c4749cbc52fecda94           SP           194042.03         586           585             574.0              10.28         581.0             4.339
+7c67e1448b00f6e969d365cea6b010ab           SP           187923.89        1364           982             972.0              10.08         982.0             3.489
+7e93a43ef30c4f03f38b393420bc753a           SP           176431.87         340           336             313.0               5.75         335.0             4.215
+da8622b14eb17ae2831f4ac5b9dab84a           SP           160236.57        1551          1314            1285.0               7.78        1325.0             4.179
+7a67c85e85bb2ce8582c35f2203ad736           SP           141745.53        1171          1160            1132.0               5.92        1155.0             4.244
+1025f0e2d44d7041d6cf58b6550e0bfa           SP           138968.55        1428           915             898.0              10.13         914.0             3.989
+955fee9216a65b617aa5c0531780ce60           SP           135171.70        1499          1287            1232.0               7.95        1279.0             4.159
+
+--- 4.3 Active Sellers (>=30 Delivered Orders) - Highest Late Delivery % (Top 10) ---
+                       seller_id seller_state  item_sales_revenue  item_count  order_volume  delivered_orders  late_delivery_pct  review_count  avg_review_score
+ede0c03645598cdfc63ca8237acbe73d           SP             2518.37          50            46              43.0              34.88          44.0             3.523
+ad781527c93d00d89a11eecd9dcad7c1           SP             6899.57          44            44              38.0              31.58          44.0             3.068
+54965bbe3e4f07ae045b90b0b8541f52           PR            10961.30          86            78              71.0              30.99          74.0             3.000
+835f0f7810c76831d6c7d24c7a646d4d           SP             5130.00          50            44              42.0              30.95          44.0             3.341
+2a1348e9addc1af5aaa619b1a3679d6b           MG             2843.00          55            52              48.0              27.08          51.0             3.118
+66e0557ecc2b4dbea057e93f215f68d8           SP            12480.00          31            31              30.0              26.67          31.0             3.935
+a49928bcdf77c55c6d6e05e09a9b4ca5           SP             8816.70         106            98              96.0              26.04          98.0             3.010
+ef990a83bbea832f36ebe81376335aa8           SC             4642.59          44            43              43.0              25.58          43.0             3.628
+beadbee30901a7f61d031b6b686095ad           SP             4373.98          68            64              64.0              25.00          64.0             3.906
+06a2c3af7b3aee5d69171b0e14f0ee87           MA            36408.95         405           392             370.0              24.32         389.0             3.992
+
+========================================================================================
+SECTION 5: REGIONAL ANALYSIS
+========================================================================================
+Grain: 1 row per customer_state (aggregated from order-level table).
+
+--- 5.1 All Customer States (Orders, Revenue, and Delivery Performance) ---
+customer_state  total_orders  unique_customers  paid_orders  total_revenue  avg_order_value  orders_pct  revenue_pct  delivered_orders  avg_delivery_days  median_delivery_days  avg_delay_days  late_orders  late_pct  on_time_pct
+            SP         41746             40302        41745     5998226.96           143.69       41.98        37.47             39908               8.80                  7.23          -10.34         2377      5.96        94.04
+            RJ         12852             12384        12852     2144379.69           166.85       12.92        13.39             12212              15.38                 12.09          -10.96         1660     13.59        86.41
+            MG         11635             11259        11635     1872257.26           160.92       11.70        11.70             11189              12.07                 10.37          -12.50          634      5.67        94.33
+            RS          5466              5277         5466      890898.54           162.99        5.50         5.57              5262              15.38                 13.23          -13.14          382      7.26        92.74
+            PR          5045              4882         5045      811156.38           160.78        5.07         5.07              4842              12.06                 10.55          -12.57          245      5.06        94.94
+            SC          3637              3534         3637      623086.43           171.32        3.66         3.89              3492              15.04                 13.08          -10.73          346      9.91        90.09
+            BA          3380              3277         3380      616645.82           182.44        3.40         3.85              3210              19.38                 16.95          -10.05          452     14.08        85.92
+            DF          2140              2075         2140      355141.08           165.95        2.15         2.22              2041              13.05                 11.58          -11.28          147      7.20        92.80
+            ES          2033              1964         2033      325967.55           160.34        2.04         2.04              1968              15.85                 13.71           -9.76          242     12.30        87.70
+            GO          2020              1952         2020      350092.31           173.31        2.03         2.19              1921              15.68                 14.00          -11.46          158      8.22        91.78
+            PE          1652              1609         1652      324850.44           196.64        1.66         2.03              1573              18.52                 15.74          -12.55          172     10.93        89.07
+            CE          1336              1313         1336      279464.03           209.18        1.34         1.75              1260              21.39                 18.23          -10.02          196     15.56        84.44
+            PA           975               949          975      218295.85           223.89        0.98         1.36               936              23.81                 21.09          -13.38          115     12.29        87.71
+            MT           907               876          907      187029.29           206.21        0.91         1.17               871              18.16                 16.14          -13.59           60      6.89        93.11
+            MA           747               726          747      152523.02           204.18        0.75         0.95               705              21.66                 19.24           -8.86          141     20.00        80.00
+            MS           715               694          715      137534.84           192.36        0.72         0.86               696              15.66                 13.97          -10.34           81     11.64        88.36
+            PB           536               519          536      141545.72           264.08        0.54         0.88               509              20.51                 18.20          -12.61           56     11.00        89.00
+            PI           495               482          495      108523.97           219.24        0.50         0.68               469              19.59                 16.38          -10.50           76     16.20        83.80
+            RN           485               474          485      102718.13           211.79        0.49         0.64               467              19.31                 16.07          -12.95           50     10.71        89.29
+            AL           413               401          413       96962.06           234.77        0.42         0.61               393              24.38                 22.33           -8.24           93     23.66        76.34
+            SE           350               342          350       75246.25           214.99        0.35         0.47               333              21.59                 18.05           -9.28           51     15.32        84.68
+            TO           280               273          280       61485.33           219.59        0.28         0.38               270              17.78                 15.92          -11.40           35     12.96        87.04
+            RO           253               240          253       60866.20           240.58        0.25         0.38               242              19.42                 17.64          -19.38            7      2.89        97.11
+            AM           148               143          148       27966.93           188.97        0.15         0.17               144              26.43                 25.86          -18.87            6      4.17        95.83
+            AC            81                77           81       19680.62           242.97        0.08         0.12                77              21.17                 18.38          -19.77            3      3.90        96.10
+            AP            68                67           68       16262.80           239.16        0.07         0.10                67              27.19                 24.35          -19.06            3      4.48        95.52
+            RR            46                45           46       10064.62           218.80        0.05         0.06                40              29.85                 25.13          -16.50            5     12.50        87.50
+
+--- 5.2 Top 10 States by Order Volume ---
+Top 10 states share of total orders : 90.45%
+Top 10 states share of total revenue: 87.39%
+customer_state  total_orders  orders_pct  total_revenue  revenue_pct  avg_order_value  avg_delivery_days  late_pct
+            SP         41746       41.98     5998226.96        37.47           143.69               8.80      5.96
+            RJ         12852       12.92     2144379.69        13.39           166.85              15.38     13.59
+            MG         11635       11.70     1872257.26        11.70           160.92              12.07      5.67
+            RS          5466        5.50      890898.54         5.57           162.99              15.38      7.26
+            PR          5045        5.07      811156.38         5.07           160.78              12.06      5.06
+            SC          3637        3.66      623086.43         3.89           171.32              15.04      9.91
+            BA          3380        3.40      616645.82         3.85           182.44              19.38     14.08
+            DF          2140        2.15      355141.08         2.22           165.95              13.05      7.20
+            ES          2033        2.04      325967.55         2.04           160.34              15.85     12.30
+            GO          2020        2.03      350092.31         2.19           173.31              15.68      8.22
+
+========================================================================================
+KEY EXECUTIVE HIGHLIGHTS
+========================================================================================
+1. Delivery: Avg delivery time = 12.62 days | On-time = 91.81% | Late = 8.19%
+2. Satisfaction: Avg score = 4.086 | Positive = 77.07% | Negative = 14.69% | Delay-Score Corr (Pearson) = -0.2688
+3. Sales: Total payment revenue = R$ 16,008,872.12 across 99,441 orders | AOV = R$ 160.99
+4. Top Product Category: health_beauty (R$ 1,258,681.34)
+5. Top Customer State: SP (41,746 orders, 41.98%)
+6. Generated 14 chart files in reports/figures

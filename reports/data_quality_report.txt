@@ -1,0 +1,199 @@
+E-Commerce Delivery & Customer Experience Analytics
+Phase 2.5: Data Quality Investigation Report (Read-Only)
+
+================================================================================
+1. ORDERS DATASET (olist_orders_dataset.csv)
+================================================================================
+Total rows: 99,441
+
+--- 1.1 Order Status Distribution ---
+              count    pct
+order_status              
+delivered     96478  97.02
+shipped        1107   1.11
+canceled        625   0.63
+unavailable     609   0.61
+invoiced        314   0.32
+processing      301   0.30
+created           5   0.01
+approved          2   0.00
+
+--- 1.2 Missing Date Fields by order_status ---
+order_status  total_orders  approved_at_missing  approved_at_missing_%  delivered_carrier_date_missing  delivered_carrier_date_missing_%  delivered_customer_date_missing  delivered_customer_date_missing_%  estimated_delivery_date_missing  estimated_delivery_date_missing_%
+   delivered         96478                   14                   0.01                               2                               0.0                                8                               0.01                                0                                0.0
+     shipped          1107                    0                   0.00                               0                               0.0                             1107                             100.00                                0                                0.0
+    canceled           625                  141                  22.56                             550                              88.0                              619                              99.04                                0                                0.0
+ unavailable           609                    0                   0.00                             609                             100.0                              609                             100.00                                0                                0.0
+    invoiced           314                    0                   0.00                             314                             100.0                              314                             100.00                                0                                0.0
+  processing           301                    0                   0.00                             301                             100.0                              301                             100.00                                0                                0.0
+     created             5                    5                 100.00                               5                             100.0                                5                             100.00                                0                                0.0
+    approved             2                    0                   0.00                               2                             100.0                                2                             100.00                                0                                0.0
+
+--- 1.3 Order Purchase Date Range ---
+Minimum order_purchase_timestamp: 2016-09-04 21:15:19
+Maximum order_purchase_timestamp: 2018-10-17 17:30:18
+Time span (days)                : 772
+Unparseable purchase timestamps : 0
+
+--- 1.4 Invalid Date Sequence Checks ---
+                                           check  comparable_rows  invalid_count  invalid_pct
+                approved_at < purchase_timestamp            99281              0       0.0000
+     delivered_carrier_date < purchase_timestamp            97658            166       0.1700
+            delivered_carrier_date < approved_at            97644           1359       1.3918
+    delivered_customer_date < purchase_timestamp            96476              0       0.0000
+           delivered_customer_date < approved_at            96462             61       0.0632
+delivered_customer_date < delivered_carrier_date            96475             23       0.0238
+    estimated_delivery_date < purchase_timestamp            99441              0       0.0000
+  Sample order_ids for [delivered_carrier_date < purchase_timestamp]: ['b9afddbdcfadc9a87b41a83271c3e888', 'ad133696906f6a78826daa0911b7daec', '74e033208dc13a7b8127eb8e73d09b76', 'a6b58794fd2ba533359a76c08df576e3', '5792e0b1c8c8a2bf53af468c9a422c88']
+  Sample order_ids for [delivered_carrier_date < approved_at]: ['dcb36b511fcac050b97cd5c05de84dc3', '688052146432ef8253587b930b01a06d', '58d4c4747ee059eeeb865b349b41f53a', '412fccb2b44a99b36714bca3fef8ad7b', '56a4ac10a4a8f2ba7693523bb439eede']
+  Sample order_ids for [delivered_customer_date < approved_at]: ['58d4c4747ee059eeeb865b349b41f53a', '4df92d82d79c3b52c7138679fa9b07fc', '6e57e23ecac1ae881286657694444267', 'f222c56f035b47dfa1e069a88235d730', 'cf72398d0690f841271b695bbfda82d2']
+  Sample order_ids for [delivered_customer_date < delivered_carrier_date]: ['a1abeb653a4d4cd1e142ccb8c82cd069', '383aa8b2724fe452d9ccd9934a8c628b', 'cb1134f9010d242e9515ad1c78ec0c39', 'dceb62e8fa94b46006c9554fed743df0', '5f9d46795c3126674e52becb3a1a517f']
+
+================================================================================
+2. GEOLOCATION DATASET (olist_geolocation_dataset.csv)
+================================================================================
+Total rows: 1,000,163
+
+--- 2.1 Exact Duplicate Rows ---
+Exact duplicate rows: 261,831 (26.18%)
+Unique rows         : 738,332
+
+--- 2.2 Unique ZIP Code Prefixes ---
+Unique ZIP code prefixes : 19,015
+Missing ZIP code prefixes: 0
+
+--- 2.3 Latitude & Longitude Ranges ---
+                     count         min     median       mean         max       std  missing
+geolocation_lat  1000163.0  -36.605374 -22.919377 -21.176153   45.065933  5.715866        0
+geolocation_lng  1000163.0 -101.466766 -46.637879 -46.390541  121.105394  4.269748        0
+
+--- 2.4 Suspicious Coordinates ---
+Globally invalid coordinates (|lat|>90 or |lng|>180) : 0
+Zero coordinates (lat == 0 or lng == 0)              : 0
+Outside Brazil bounds (lat not in [-34.0, 6.0] or lng not in [-74.5, -28.0]): 31
+
+Sample records outside Brazil bounding box (up to 10):
+ geolocation_zip_code_prefix  geolocation_lat  geolocation_lng        geolocation_city geolocation_state
+                       18243        28.008978       -15.536867 bom retiro da esperanca                SP
+                       28165        41.614052        -8.411675     vila nova de campos                RJ
+                       28155       -34.586422       -58.732101             santa maria                RJ
+                       28155        42.439286        13.820214             santa maria                RJ
+                       28333        38.381672        -6.328200                  raposo                RJ
+                       28595        43.684961        -7.411080                 portela                RJ
+                       29654        29.409252       -98.484121  santo antônio do canaã                ES
+                       29654        21.657547      -101.466766  santo antonio do canaa                ES
+                       35179        25.995203       -98.078544      santana do paraíso                MG
+                       35179        25.995245       -98.078533      santana do paraiso                MG
+
+--- 2.5 Distinct Coordinates per ZIP Code Prefix ---
+ZIP prefixes with 1 unique coordinate pair  : 1,234
+ZIP prefixes with >1 unique coordinate pairs: 17,781
+
+Distribution of unique coordinate pairs per ZIP prefix:
+  min=1, p25=8.0, median=22.0, mean=37.87, p75=48.0, p95=127.3, p99=240.9, max=746
+
+Top 10 ZIP prefixes with the most distinct coordinate pairs:
+ geolocation_zip_code_prefix  distinct_coordinate_pairs
+                       38400                        746
+                       11680                        727
+                       35500                        726
+                       11740                        666
+                       36400                        627
+                       39400                        620
+                       35162                        611
+                       38408                        600
+                       37200                        595
+                       35900                        589
+
+================================================================================
+3. REVIEWS DATASET (olist_order_reviews_dataset.csv)
+================================================================================
+Total rows: 99,224
+
+--- 3.1 Review Score Distribution (1 to 5) ---
+              count    pct
+review_score              
+1             11424  11.51
+2              3151   3.18
+3              8179   8.24
+4             19142  19.29
+5             57328  57.78
+
+Mean score: 4.086 | Median score: 5.0 | Out-of-range (not 1-5): 0
+
+--- 3.2 Missingness in Review Titles and Messages ---
+review_comment_title    : missing=87,656 (88.34%), non-null blank/whitespace=2
+review_comment_message  : missing=58,247 (58.70%), non-null blank/whitespace=27
+Both title & message missing: 56,518 (56.96%)
+Both title & message present: 9,839 (9.92%)
+
+--- 3.3 Multiple Reviews per Order & Review ID Uniqueness ---
+Unique order_ids in reviews        : 98,673
+Orders with >1 review              : 547
+Total extra rows from multi-reviews: 551
+Max reviews for a single order     : 3
+Distribution of review counts per order:
+1    98126
+2      543
+3        4
+
+Duplicate review_id occurrences    : 814
+
+================================================================================
+4. PRODUCTS DATASET (olist_products_dataset.csv)
+================================================================================
+Total rows: 32,951
+
+--- 4.1 Missing Values per Column ---
+                            missing_count  missing_pct
+product_id                              0         0.00
+product_category_name                 610         1.85
+product_name_lenght                   610         1.85
+product_description_lenght            610         1.85
+product_photos_qty                    610         1.85
+product_weight_g                        2         0.01
+product_length_cm                       2         0.01
+product_height_cm                       2         0.01
+product_width_cm                        2         0.01
+
+--- 4.2 Co-occurrence of Missing Fields in Same Rows ---
+                                                                                                                                              missing_columns_in_row  row_count   pct
+                                                                                                                                                          NO_MISSING      32340 98.15
+                                                                          product_category_name, product_name_lenght, product_description_lenght, product_photos_qty        609  1.85
+                                                                                            product_weight_g, product_length_cm, product_height_cm, product_width_cm          1  0.00
+product_category_name, product_name_lenght, product_description_lenght, product_photos_qty, product_weight_g, product_length_cm, product_height_cm, product_width_cm          1  0.00
+
+--- 4.3 Duplicate Product IDs ---
+Unique product_id values    : 32,951
+Duplicate product_id count  : 0
+Exact duplicate product rows: 0
+
+================================================================================
+5. RELATIONSHIP VALIDATION
+================================================================================
+
+--- 5.1 Primary Key Uniqueness Checks ---
+             dataset                  key_columns  total_rows  null_key_rows  unique_keys  duplicate_keys  is_unique_and_non_null
+           customers                  customer_id       99441              0        99441               0                    True
+              orders                     order_id       99441              0        99441               0                    True
+         order_items      order_id, order_item_id      112650              0       112650               0                    True
+      order_payments order_id, payment_sequential      103886              0       103886               0                    True
+       order_reviews                    review_id       99224              0        98410             814                   False
+       order_reviews          review_id, order_id       99224              0        99224               0                    True
+            products                   product_id       32951              0        32951               0                    True
+             sellers                    seller_id        3095              0         3095               0                    True
+category_translation        product_category_name          71              0           71               0                    True
+
+Note on customers: 99,441 customer_id values map to 96,096 customer_unique_id values (repeat customers receive a new customer_id per order).
+
+--- 5.2 Foreign Key & Referential Integrity Checks ---
+                                                                relationship  child_rows  child_nulls  orphan_child_rows  distinct_child_keys  orphan_distinct_keys  parent_keys_without_child
+                                     order_items.order_id -> orders.order_id      112650            0                  0                98666                     0                        775
+                                  order_payments.order_id -> orders.order_id      103886            0                  0                99440                     0                          1
+                                   order_reviews.order_id -> orders.order_id       99224            0                  0                98673                     0                        768
+                                 orders.customer_id -> customers.customer_id       99441            0                  0                99441                     0                          0
+                               order_items.product_id -> products.product_id      112650            0                  0                32951                     0                          0
+                                  order_items.seller_id -> sellers.seller_id      112650            0                  0                 3095                     0                          0
+products.product_category_name -> category_translation.product_category_name       32951          610                 13                   73                     2                          0
+
+Product categories missing from translation table (2): ['pc_gamer', 'portateis_cozinha_e_preparadores_de_alimentos']

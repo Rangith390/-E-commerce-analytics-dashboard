@@ -1,0 +1,77 @@
+E-Commerce Delivery & Customer Experience Analytics
+Phase 3: Data Cleaning and Preprocessing Report
+
+================================================================================
+DATASET CLEANING LOG
+================================================================================
+[1. CUSTOMERS]
+  Rows: 99,441 -> 99,441 (no records removed)
+  Unique customer_id: 99,441
+  Unique customer_unique_id: 96,096
+  ZIP dtype: string
+  Missing values total: 0
+[2. GEOLOCATION]
+  Rows: 1,000,163 -> 738,332 (removed 261,831 exact duplicate rows)
+  Unique ZIP prefixes preserved: 19,015
+  Flagged coordinates outside Brazil bbox (is_outside_brazil_bbox=True): 27
+[3. ORDER ITEMS]
+  Rows: 112,650 -> 112,650 (all valid items preserved)
+  Unparseable shipping_limit_date: 0
+  price range: [0.85, 6735.00] (<= 0 count: 0)
+  freight_value range: [0.00, 409.68] (< 0 count: 0, == 0 count: 383)
+[4. PAYMENTS]
+  Rows: 103,886 -> 103,886 (all transactions preserved)
+  Orders with multiple payment transactions: 2,961
+  payment_value range: [0.00, 13664.08] (< 0 count: 0, == 0 count: 9)
+[5. REVIEWS]
+  Rows: 99,224 -> 99,224 (multi-reviews & review_ids preserved)
+  Review scores outside [1, 5]: 0 (mean score: 4.086)
+  Missing titles (NULL preserved): 87,656 | Missing messages (NULL preserved): 58,247
+  Orders with >1 review: 547 | Preserved duplicate review_ids: 814
+[6. ORDERS]
+  Rows: 99,441 -> 99,441 (all order statuses preserved)
+  Preserved NULL order_delivered_customer_date: 2,965
+  flag_approved_before_purchase: 0
+  flag_carrier_before_purchase: 166
+  flag_carrier_before_approved: 1,359
+  flag_customer_before_purchase: 0
+  flag_customer_before_approved: 61
+  flag_customer_before_carrier: 23
+  flag_estimated_before_purchase: 0
+  has_invalid_date_sequence: 1,382
+[7. PRODUCTS]
+  Rows: 32,951 -> 32,951 (all product_ids preserved)
+  Replaced missing product_category_name with 'unknown': 610
+  Numerical attribute validation:
+    - product_name_lenght: nulls=610, <0=0, ==0=0, min=5, max=76
+    - product_description_lenght: nulls=610, <0=0, ==0=0, min=4, max=3992
+    - product_photos_qty: nulls=610, <0=0, ==0=0, min=1, max=20
+    - product_weight_g: nulls=2, <0=0, ==0=4, min=0.0, max=40425.0
+    - product_length_cm: nulls=2, <0=0, ==0=0, min=7.0, max=105.0
+    - product_height_cm: nulls=2, <0=0, ==0=0, min=2.0, max=105.0
+    - product_width_cm: nulls=2, <0=0, ==0=0, min=6.0, max=118.0
+[8. SELLERS]
+  Rows: 3,095 -> 3,095 (all seller_ids preserved)
+  ZIP dtype: string
+  Missing values total: 0
+[9. CATEGORY TRANSLATION]
+  Rows: 71 -> 71 (all category mappings preserved)
+  Missing values total: 0
+
+================================================================================
+POST-CLEANING VALIDATION SUMMARY
+================================================================================
+             dataset  raw_rows  processed_rows  row_diff  raw_missing  processed_missing  raw_exact_dups  processed_exact_dups                      pk_uniqueness  pk_dups  saved_exists
+           customers     99441           99441         0            0                  0               0                     0                 PASS (customer_id)        0          True
+         geolocation   1000163          738332   -261831            0                  0          261831                     0        N/A (multi-point geo table)        0          True
+         order_items    112650          112650         0            0                  0               0                     0      PASS (order_id+order_item_id)        0          True
+      order_payments    103886          103886         0            0                  0               0                     0 PASS (order_id+payment_sequential)        0          True
+       order_reviews     99224           99224         0       145903             145903               0                     0          PASS (review_id+order_id)        0          True
+              orders     99441           99441         0         4908               4908               0                     0                    PASS (order_id)        0          True
+            products     32951           32951         0         2448               1838               0                     0                  PASS (product_id)        0          True
+             sellers      3095            3095         0            0                  0               0                     0                   PASS (seller_id)        0          True
+category_translation        71              71         0            0                  0               0                     0       PASS (product_category_name)        0          True
+
+Untranslated product categories preserved in products (3): ['pc_gamer', 'portateis_cozinha_e_preparadores_de_alimentos', 'unknown']
+
+Processed datasets verified on disk: 9 / 9
